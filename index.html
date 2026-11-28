@@ -5,8 +5,100 @@
 
 :root{--surface:#fff;--ink:#17283d;--muted:#53677d;--line:#dce4ed;--gold:#a57830;--bg:#eef2f7;color:var(--ink);background:var(--bg);color-scheme:light}html[data-theme=dark]{--surface:#1b293c;--ink:#edf3fa;--muted:#b3c2d5;--line:#40516a;--gold:#e2c58c;--bg:#101827;color-scheme:dark}body{background:var(--bg);color:var(--ink)}.app{padding-bottom:100px}.card,.coach-panel,.recording,.coach-guide,.prompt,.notice,.editor-banner{background:var(--surface);color:var(--ink);border-color:var(--line)}.card{border-radius:20px;padding:22px;box-shadow:0 5px 20px #00000008}.muted,footer{color:var(--muted)}.metric,.entry summary{color:var(--gold)}button,input,textarea,select{background:var(--surface);color:var(--ink);border-color:var(--line);min-height:44px}button.primary,nav button.active{background:#173f65;color:white;border-color:#173f65}html[data-theme=dark] button.primary,html[data-theme=dark] nav button.active{background:#e2c58c;color:#101827;border-color:#e2c58c}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3986b5;outline-offset:2px}.hero{background:linear-gradient(125deg,#101827,#254565);padding:30px}.hero h2{font-size:clamp(23px,4vw,36px);max-width:650px}.logo{background:#101827;color:#e2c58c}.tag{background:var(--bg);color:var(--ink)}nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);padding:8px max(8px,calc((100vw - 1050px)/2)) calc(8px + env(safe-area-inset-bottom));margin:0;justify-content:space-between}nav button{flex:1;font-size:12px;padding:8px;white-space:normal;min-width:0}#status{position:sticky;top:0;z-index:9;background:var(--surface);color:var(--ink);border-radius:8px;padding:4px}#status:empty{padding:0;min-height:0}.studio-tabs{display:flex;gap:8px;margin:16px 0}.studio-tabs button{flex:1}.studio-tabs button[aria-pressed=true]{background:#173f65;color:white}.upload-zone{border:2px dashed var(--line);border-radius:15px;padding:18px}.audio-item{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.home-links button{width:100%;text-align:left;padding:18px}.entry{border-color:var(--line);overflow-wrap:anywhere}[hidden]{display:none!important}input[type=range]{padding:0;accent-color:#a57830}input[type=file]{max-width:100%}@media(max-width:680px){.app{padding:12px 12px 105px}.card{padding:16px}nav button{font-size:10px;padding:5px 2px}.top{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}.hero{padding:22px}.brand{gap:8px}.brand h1{font-size:16px}.grid{gap:8px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .history-audio{border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:var(--bg);min-width:0}.audio-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.audio-actions button{margin:0;width:100%;min-width:0}.audio-actions .audioSlot{grid-row:2;grid-column:1/-1;min-width:0}.audioSlot:empty{display:none}.history-audio strong{overflow-wrap:anywhere}dialog{width:min(92vw,520px);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--surface);color:var(--ink)}dialog::backdrop{background:#0009}dialog .row{margin-top:16px}dialog label input,dialog label textarea{display:block;margin-top:6px}nav button{overflow-wrap:anywhere}header .brand{min-width:0}header .top{flex-shrink:0} .savedSummary{overflow-wrap:anywhere}.entry .row{margin-top:12px}
-</style></head><body><div class="app"><header><div class="brand"><div class="logo">◉</div><div><h1>English Automation Lab</h1><div class="muted small" data-i="tagline">Listen naturally · Speak freely · Grow continuously</div></div></div><div class="top"><button id="themeBtn" aria-label="Toggle color theme">◐</button><button id="langBtn">한국어</button><span class="tag">Version 2.3</span></div></header><nav id="nav"><button class="active" data-page="home" data-i="home">Dashboard</button><button data-page="listen" data-i="listen">Listening Lab</button><button data-page="speak" data-i="speak">Speaking Studio</button><button data-page="journal" data-i="journal">Discovery Journal</button><button data-page="cloud">☁ My English Journal</button><button data-page="history" data-i="history">My History</button></nav><div id="status" role="status"></div>
-<section class="section active" id="home"><div class="hero"><h2 data-i="heroTitle">Build English automaticity, one real experience at a time.</h2><p data-i="heroDesc">Track recognition, meaning, speaking effort, and transfer to unfamiliar English. Your observations matter more than a made-up fluency score.</p><button onclick="go('listen')" data-i="start" class="primary">Start practicing</button></div><div class="grid"><div class="card"><div class="muted small" data-i="sessions">Practice sessions</div><div class="metric" id="total">0</div></div><div class="card"><div class="muted small" data-i="journalCount">Discoveries</div><div class="metric" id="discoveries">0</div></div><div class="card"><div class="muted small" data-i="unfamiliarCount">Unfamiliar tests</div><div class="metric" id="unfamiliar">0</div></div></div><div class="card home-links"><h3 data-i="studioLinks">Your learning studio</h3><div class="two"><button onclick="go('listen')" data-i="listen">Listening Lab</button><button onclick="go('speak')" data-i="speak">Speaking Studio</button><button onclick="go('cloud')">My English Journal</button><button onclick="go('journal')" data-i="journal">Discovery Journal</button></div></div><div class="two"><div class="card"><h3 data-i="today">Your next step</h3><p data-i="next">Practice a new sentence, describe what you understood, and record how much effort it took.</p><button onclick="go('speak')" data-i="trySpeak">Open Speaking Studio</button></div><div class="card"><h3 data-i="principle">Our learning principle</h3><p><b>Familiarity ≠ Automaticity ≠ Transfer</b></p><p class="muted" data-i="principleDesc">A practiced passage becoming easy is progress. New material tests whether the skill transfers.</p></div></div><div class="card"><h3 data-i="privacy">Your data and privacy</h3><p data-i="privacyDesc">This prototype stores your journal and practice results in this browser. Voice recordings are stored locally on this device. No accounts, server sync, or AI assessment yet. Export your data regularly.</p><div class="row"><button onclick="exportData()" data-i="export">Export backup</button><button onclick="document.getElementById('importFile').click()" data-i="import">Import backup</button><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"></div></div></section>
+:root{--gold:#8a5b18;--bg:#f3f1eb;--ink:#101d33;--line:#ddd6c9}
+html[data-theme=dark]{--gold:#e5c47e;--bg:#0b1323;--surface:#121f34}
+.eal24,.eal-dialog{--night:#0a1529;--night-raised:#14243c;--soft-gold:#efd092;--light:#f5f0e6}
+.eal-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;min-height:285px;display:flex;align-items:center;background:var(--night);color:var(--light);margin-bottom:14px}
+.eal-cover-copy{position:relative;z-index:1;padding:clamp(20px,5vw,52px)}
+.eal-cover h2{font:600 clamp(29px,6vw,58px)/1.05 Georgia,serif;letter-spacing:-.025em;margin:8px 0 10px}
+.eal-kicker{color:var(--soft-gold);font-size:.82rem;letter-spacing:.1em;margin:0}
+.eal-art{position:absolute;inset:0 0 0 38%;display:grid;place-items:center;color:var(--soft-gold);background:radial-gradient(ellipse at center,#253e55 0%,transparent 68%);opacity:.78;pointer-events:none}
+.eal-art i{position:absolute;width:min(44vw,420px);height:min(35vw,260px);border:1px solid #efd0926b;border-radius:50%;transform:rotate(-24deg)}
+.eal-art i:nth-child(2){transform:rotate(24deg)}
+.eal-art i:nth-child(3){transform:rotate(76deg)}
+.eal-art span{font:italic clamp(40px,9vw,120px)/1 Georgia,serif;opacity:.6}
+.eal-actions,.eal-practice{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eal24 a,.eal-dialog a{color:inherit;text-underline-offset:4px}
+.eal-cover a,.eal-dialog a{color:var(--soft-gold)}
+button.eal-gold{background:#efd092;color:#0a1529;border-color:#efd092;font-weight:700}
+.eal-practice{margin:0 0 14px}
+.eal-practice button{flex:1;font-weight:650}
+.eal-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.eal-panel{background:var(--night);color:var(--light);padding:17px;border-radius:16px}
+.eal-panel h3{color:var(--soft-gold)}
+.eal-links{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.eal-links button,.eal-dialog button:not(.eal-gold){background:var(--night-raised);color:var(--light);border-color:#51627a}
+.eal-dialog{width:min(94vw,620px);background:var(--night);color:var(--light);border-color:#5a6377}
+.eal-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.eal-dialog-head h2{margin:0;color:var(--soft-gold)}
+.eal-wave-face{padding:20px;border:1px solid #95784d;border-radius:16px;background:radial-gradient(ellipse at top right,#263953,var(--night) 70%);overflow-wrap:anywhere}
+.eal-wave-face h3{font:600 clamp(24px,5vw,36px)/1.2 Georgia,serif;margin:10px 0}
+.eal-wave-face blockquote{margin:8px 0;line-height:1.55}
+.eal-wave-face span,.eal-wave-face strong{display:block}
+.eal-wave-face strong{color:var(--soft-gold);font-size:.85rem}
+.eal-wave-face p:last-child{margin-bottom:0}
+.eal-ritual{font-size:.85rem}
+#mediaFrame iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;margin-bottom:10px}
+.eal-player-options{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.eal-player-options input{width:auto;min-height:auto;accent-color:#efd092}
+#originalAudio{display:inline-block;margin-top:12px}
+#mediaStatus{min-height:1.2em}
+@media(max-width:570px){.eal-panels{grid-template-columns:1fr}.eal-art{inset:0 0 0 25%;opacity:.52}.eal-cover{min-height:250px}}
+</style></head><body><div class="app"><header><div class="brand"><div class="logo">◉</div><div><h1>English Automation Lab</h1><div class="muted small" data-i="tagline">Listen naturally · Speak freely · Grow continuously</div></div></div><div class="top"><button id="themeBtn" aria-label="Toggle color theme">◐</button><button id="langBtn">한국어</button><span class="tag">Version 2.4</span></div></header><nav id="nav"><button class="active" data-page="home" data-i="home">Dashboard</button><button data-page="listen" data-i="listen">Listening Lab</button><button data-page="speak" data-i="speak">Speaking Studio</button><button data-page="journal" data-i="journal">Discovery Journal</button><button data-page="cloud">☁ My English Journal</button><button data-page="history" data-i="history">My History</button></nav><div id="status" role="status"></div>
+<section class="section active" id="home"><div class="eal24" id="eal24">
+  <div class="eal-cover">
+    <div class="eal-art" aria-hidden="true"><i></i><i></i><i></i><span>Ψ(t)</span></div>
+    <div class="eal-cover-copy">
+      <p class="eal-kicker" data-i="v24Equation">My Life Equation</p>
+      <h2>English Automation Lab</h2>
+      <p>Love → Enjoy → Repeat → Grow</p>
+      <div class="eal-actions">
+        <button class="eal-gold" id="waveOpen" data-i="v24Draw">Draw a Wave Card</button>
+        <a href="https://chatgpt.com/library?file_id=libfile_49b6ab8694088191a9cc74d89908965f&amp;account_id=personal" target="_blank" rel="noopener" data-i="v24Art">View the Life Equation</a>
+      </div>
+    </div>
+  </div>
+  <div class="eal-practice">
+    <button type="button" onclick="go('listen')" data-i="v24Listen">Listen</button>
+    <button type="button" onclick="go('speak')" data-i="v24Speak">Speak</button>
+    <button type="button" onclick="go('cloud')" data-i="v24Journal">Journal</button>
+  </div>
+  <div class="eal-panels">
+    <section class="eal-panel">
+      <h3 data-i="v24Ritual">My Daily Ritual</h3>
+      <div class="eal-links">
+        <button data-track="setA">Set A</button>
+        <button data-track="setB">Set B</button>
+        <button data-track="frequency">Frequency · 영어향상</button>
+        <button data-track="flow1">English Flow 1</button>
+        <button data-track="flow2">English Flow 2</button>
+      </div>
+    </section>
+    <section class="eal-panel">
+      <h3>Body Intelligence Kit</h3>
+      <div class="eal-links">
+        <button data-track="relax">Relax</button>
+        <button data-track="prayer">Body Intelligence Prayer</button>
+      </div>
+    </section>
+    <section class="eal-panel">
+      <h3>My Life Motto</h3>
+      <p>Prepare → Wait → Release → Flow</p>
+      <div class="eal-links">
+        <button data-track="motto1">My Life Motto · 1</button>
+        <button data-track="motto2">My Life Motto · 2</button>
+      </div>
+    </section>
+    <section class="eal-panel">
+      <h3>My Story</h3>
+      <div class="eal-links">
+        <button data-track="story">Vision Story</button>
+        <a href="https://youtube.com/channel/UCjGah0pG0rXzIvT8noq8bJw" target="_blank" rel="noopener" data-i="v24Channel">YouTube channel</a>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="grid"><div class="card"><div class="muted small" data-i="sessions">Practice sessions</div><div class="metric" id="total">0</div></div><div class="card"><div class="muted small" data-i="journalCount">Discoveries</div><div class="metric" id="discoveries">0</div></div><div class="card"><div class="muted small" data-i="unfamiliarCount">Unfamiliar tests</div><div class="metric" id="unfamiliar">0</div></div></div><div class="card home-links"><h3 data-i="studioLinks">Your learning studio</h3><div class="two"><button onclick="go('listen')" data-i="listen">Listening Lab</button><button onclick="go('speak')" data-i="speak">Speaking Studio</button><button onclick="go('cloud')">My English Journal</button><button onclick="go('journal')" data-i="journal">Discovery Journal</button></div></div><div class="two"><div class="card"><h3 data-i="today">Your next step</h3><p data-i="next">Practice a new sentence, describe what you understood, and record how much effort it took.</p><button onclick="go('speak')" data-i="trySpeak">Open Speaking Studio</button></div><div class="card"><h3 data-i="principle">Our learning principle</h3><p><b>Familiarity ≠ Automaticity ≠ Transfer</b></p><p class="muted" data-i="principleDesc">A practiced passage becoming easy is progress. New material tests whether the skill transfers.</p></div></div><div class="card"><h3 data-i="privacy">Your data and privacy</h3><p data-i="privacyDesc">This prototype stores your journal and practice results in this browser. Voice recordings are stored locally on this device. No accounts, server sync, or AI assessment yet. Export your data regularly.</p><div class="row"><button onclick="exportData()" data-i="export">Export backup</button><button onclick="document.getElementById('importFile').click()" data-i="import">Import backup</button><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"></div></div></section>
 <section class="section" id="listen"><div class="card"><h2 data-i="listen">Listening Lab</h2><p class="muted" data-i="listenIntro">Use a short passage from a licensed source, a teacher, or your own writing. Listen first, then record what you actually recognized.</p><label data-i="passage">Passage / source</label><input id="lSource" placeholder="A168 / YouTube / Mango / new conversation"><label data-i="type">Familiarity</label><select id="lType"><option value="new" data-i="new">Unfamiliar — first listen</option><option value="repeat" data-i="repeat">Practiced — repeated listen</option></select><label data-i="transcript">Transcript or notes (optional)</label><textarea id="lText" placeholder="Paste a short passage or your notes"></textarea><label data-i="recognition">Words recognized (self-estimate, 0–10)</label><input type="range" id="lWords" min="0" max="10" value="5" oninput="document.getElementById('lWVal').textContent=this.value"><span id="lWVal">5</span><label data-i="meaning">Meaning understood (self-estimate, 0–10)</label><input type="range" id="lMeaning" min="0" max="10" value="5" oninput="document.getElementById('lMVal').textContent=this.value"><span id="lMVal">5</span><label data-i="effort">Mental effort (0 = effortless, 10 = very hard)</label><input type="range" id="lEffort" min="0" max="10" value="5" oninput="document.getElementById('lEVal').textContent=this.value"><span id="lEVal">5</span><label data-i="observations">What happened?</label><textarea id="lNotes" placeholder="Which chunks were easy or difficult?"></textarea><button class="primary" onclick="saveListen()" data-i="save">Save session</button></div></section>
 <section class="section" id="speak"><div class="card"><h2 data-i="speak">Speaking Studio</h2><p class="muted" data-i="speakIntro">Read aloud or speak spontaneously. Both are valuable, but they measure different skills.</p><label data-i="mode">Speaking mode</label><select id="sMode"><option value="reading" data-i="reading">Reading aloud</option><option value="spontaneous" data-i="spontaneous">Spontaneous — no script</option></select><label data-i="topic">Topic</label><input id="sTopic" placeholder="A168 / My day / Tennis / Demian"><label data-i="script">Script (optional)</label><textarea id="sText" placeholder="Paste text if reading aloud"></textarea><div class="studio-tabs"><button id="liveTab" type="button" aria-pressed="true" onclick="switchAudio('live')" data-i="liveTab">Live recording</button><button id="uploadTab" type="button" aria-pressed="false" onclick="switchAudio('upload')" data-i="uploadTab">Upload audio</button></div><div id="livePanel" class="recording"><div class="row"><button id="recStart" class="primary" onclick="startRec()" data-i="record">● Start recording</button><button id="recStop" disabled onclick="stopRec()" data-i="stop">■ Stop</button></div><div id="recState" class="muted small"></div><audio controls id="playback" hidden></audio><p class="muted small" data-i="micNote">Microphone permission is required. Some browsers require HTTPS or localhost for recording.</p></div><div id="uploadPanel" class="upload-zone" hidden><label for="audioFiles" data-i="chooseAudio">Choose audio files (M4A, MP3, WAV, WEBM)</label><input id="audioFiles" type="file" accept="audio/*,.m4a,.mp3,.wav,.webm,.aac,.ogg" multiple onchange="addAudio(this)"><div id="audioPreview"></div><p class="muted small" data-i="localAudio">Audio stays on this device. Playback depends on browser format support.</p></div><label data-i="speakingEffort">Speaking effort (0 = effortless, 10 = very hard)</label><input type="range" id="sEffort" min="0" max="10" value="5" oninput="document.getElementById('sEVal').textContent=this.value"><span id="sEVal">5</span><label data-i="speakNotes">Your observation</label><textarea id="sNotes" placeholder="How did pronunciation and rhythm feel?"></textarea><label data-i="feedback">ChatGPT coaching feedback</label><textarea id="sFeedback" placeholder="Paste your coaching notes here"></textarea><button onclick="toDiscovery()" data-i="toDiscovery">Use observation in Discovery Journal</button><button id="saveSpeakBtn" class="primary" onclick="saveSpeak()" data-i="save">Save session</button></div></section>
 <section class="section" id="journal"><div class="card"><h2 data-i="journal">Discovery Journal</h2><p class="muted" data-i="journalIntro">Separate what you experienced from what you think caused it. This keeps your learning method evidence-informed.</p><label data-i="jTitle">Discovery title</label><input id="jTitle" placeholder="Speaking slowly felt easier"><label data-i="jObs">Observation — what actually happened?</label><textarea id="jObs"></textarea><label data-i="jHyp">Hypothesis — why might it have happened?</label><textarea id="jHyp"></textarea><label data-i="jTest">Next experiment — how will you test it?</label><textarea id="jTest"></textarea><button class="primary" onclick="saveJournal()" data-i="save">Save discovery</button></div><div class="card"><h3 data-i="example">Example from the learning journey</h3><p><b>A160 — Rhythm and pronunciation</b></p><p data-i="exampleDesc">Observation: A difficult phrase became easier to hear after pronunciation practice. Hypothesis: production practice may help sound recognition. Alternative: repetition and familiarity may explain part of the change. Test: try the same sound pattern in a new sentence.</p></div></section>
@@ -130,4 +222,263 @@ function editHistory(b){const [list,i]=historyTarget(b);if(i<0)return;const old=
 function showSavedPanel(entry,count){const d=document.getElementById('savedDialog');d.querySelector('.savedSummary').textContent=(entry.source||'Speaking practice')+' · '+count+' audio file(s) · Effort '+entry.effort+'/10';d.showModal();}
 function deleteHistory(b){const [list,i]=historyTarget(b);if(i<0)return;const x=list[i];if(!confirm('Delete this record: '+(x.title||x.source||'Untitled')+'?'))return;list.splice(i,1);try{persist();alert('Record deleted.')}catch(e){list.splice(i,0,x);alert('Delete failed: '+e.message);}}
 async function exportRecording(id,name){try{const blob=await loadAudio(id);if(!blob)throw Error('Recording not found on this device');if(!name.includes('.'))name+='.'+(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm');downloadBlob(blob,name);}catch(e){alert(e.message);}}
-</script><dialog id="savedDialog" aria-labelledby="savedHeading"><h2 id="savedHeading">✓ Session saved!</h2><p class="savedSummary"></p><div class="row"><button class="primary" onclick="this.closest('dialog').close();go('history')">View saved session</button><button onclick="this.closest('dialog').close()">Start a new session</button></div></dialog><dialog id="editDialog" aria-labelledby="editHeading"><h2 id="editHeading">Edit record</h2><form><div class="editFields"></div><p class="editError" role="alert"></p><div class="row"><button type="submit" class="primary">Save changes</button><button type="button" onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog></body></html>
+</script><dialog id="savedDialog" aria-labelledby="savedHeading"><h2 id="savedHeading">✓ Session saved!</h2><p class="savedSummary"></p><div class="row"><button class="primary" onclick="this.closest('dialog').close();go('history')">View saved session</button><button onclick="this.closest('dialog').close()">Start a new session</button></div></dialog><dialog id="editDialog" aria-labelledby="editHeading"><h2 id="editHeading">Edit record</h2><form><div class="editFields"></div><p class="editError" role="alert"></p><div class="row"><button type="submit" class="primary">Save changes</button><button type="button" onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><dialog id="waveDialog" class="eal-dialog" aria-labelledby="waveHeading">
+  <div class="eal-dialog-head">
+    <h2 id="waveHeading">English Wave Cards</h2>
+    <button type="button" data-close data-i="v24Close">Close</button>
+  </div>
+  <article class="eal-wave-face" id="waveCard" aria-live="polite">
+    <p class="eal-kicker" id="waveNumber"></p>
+    <h3 id="waveVirtue"></h3>
+    <blockquote id="waveQuote"></blockquote>
+    <div id="waveBack" hidden>
+      <p><strong>Wave Note</strong><span id="waveNote" lang="ko"></span></p>
+      <p><strong>Affirmation · EN</strong><span id="waveEn" lang="en"></span></p>
+      <p><strong>Affirmation · KO</strong><span id="waveKo" lang="ko"></span></p>
+    </div>
+  </article>
+  <p class="eal-ritual" data-i="v24Practice">Read the quote once. Say the English affirmation aloud 1–3 times. Reflect on the Korean affirmation. Breathe for 10 seconds.</p>
+  <div class="eal-actions">
+    <button type="button" class="eal-gold" id="waveFlip" aria-controls="waveBack" aria-expanded="false" data-i="v24Back">Show back</button>
+    <button type="button" id="waveNext" data-i="v24Next">Draw another card</button>
+  </div>
+</dialog>
+<dialog id="mediaDialog" class="eal-dialog" aria-labelledby="mediaTitle">
+  <div class="eal-dialog-head">
+    <h2 id="mediaTitle">Player</h2>
+    <button type="button" data-close data-i="v24Close">Close</button>
+  </div>
+  <div id="mediaVideo" hidden>
+    <div id="mediaFrame"></div>
+    <label class="eal-player-options"><span><input id="videoLoop" type="checkbox"> <span data-i="v24Loop">Repeat continuously</span></span></label>
+    <a id="videoExternal" target="_blank" rel="noopener" data-i="v24YouTube">Open in YouTube</a>
+  </div>
+  <div id="mediaLocal" hidden>
+    <audio id="ritualAudio" controls preload="metadata"></audio>
+    <div class="eal-player-options">
+      <label><span data-i="v24Speed">Speed</span>
+        <select id="ritualSpeed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      </label>
+      <label><input id="ritualLoop" type="checkbox"> <span data-i="v24Loop">Repeat continuously</span></label>
+    </div>
+    <label for="ritualFile" data-i="v24Import">Import or replace the audio file on this device</label>
+    <input type="file" id="ritualFile" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.webm,.flac,.opus,.mp4">
+    <a id="originalAudio" target="_blank" rel="noopener" data-i="v24Original" hidden>Download the original MP3</a>
+    <p class="small" id="mediaStatus" role="status"></p>
+  </div>
+</dialog>
+<script type="application/json" id="waveData">[[1,"Gratitude (감사)","“Gratitude turns what we have into enough.” — Melody Beattie, 1990","G(감사) 파동을 바로 끌어올려, 전체 Ψ(t)를 맑은 쪽으로 이동시킨다.","Today, I let gratitude flow into every English word I hear and say.","오늘 나는 듣고 말하는 모든 영어에 감사를 흘려보냅니다."],[2,"Humility (겸손)","“Humility is not thinking less of yourself, it’s thinking of yourself less.” — C.S. Lewis, 1952","G + M, “아직 배울 수 있다”는 열린 파동을 만든다.","I humbly accept my current English level and keep my mind open to learn more today.","나는 오늘 내 영어 수준을 겸손히 받아들이고, 더 배우려는 마음을 엽니다."],[3,"Purpose (목적의식)","“A life without purpose is a languishing existence.” — William Barclay, 1968","M 파동의 방향 벡터를 정렬해, 영어 공부에 의미를 부여한다.","I study English to connect, influence, and serve, not just to collect words.","나는 단어를 모으기 위해서가 아니라 소통하고 영향력을 주기 위해 영어를 공부합니다."],[4,"Service (봉사)","“The best way to find yourself is to lose yourself in the service of others.” — Mahatma Gandhi, 1925","G + S, 파동의 초점이 ‘나’에서 ‘타인’으로 확장된다.","I improve my English so I can serve and help more people in the future.","나는 더 많은 사람을 돕기 위해 오늘도 영어를 연습합니다."],[5,"Love (사랑)","“Love is the only force capable of transforming an enemy into a friend.” — Martin Luther King Jr., 1963","S를 가장 깊고 부드럽게 올려주는 정서 파동.","I treat English as a loving bridge that connects me with the world.","나는 영어를 세상과 나를 이어주는 다정한 다리로 대합니다."],[6,"Responsibility (책임)","“With great power comes great responsibility.” — Stan Lee, 1962","M + C, “남 탓”에서 “내 선택”으로 전환되는 파동.","I take full responsibility for my English journey and show up every day.","나는 나의 영어 여정에 온전히 책임지고, 오늘도 자리에 앉습니다."],[7,"Assertiveness (주장 / 자기표현)","“Speak your mind, even if your voice shakes.” — Betty Carter, 1978","S + M, 침묵 상태에서 표현 상태로 파동을 바꾼다.","I speak the English I know, even if my voice shakes a little.","나는 목소리가 조금 떨려도 내가 아는 영어를 말하겠습니다."],[8,"Courage (용기)","“Courage doesn’t mean you don’t get afraid. It means you don’t let fear stop you.” — Bethany Hamilton, 2004","두려움(S의 노이즈)을 인정하면서도, 행동을 선택하게 하는 파동.","I feel the fear of speaking English and still choose to speak.","나는 영어 말하기가 두려워도, 그 안에서 말하기를 선택합니다."],[9,"Beauty (아름다움)","“Beauty is found in the simplest things.” — Unknown","S 파동을 섬세하게 만들어, 소리와 리듬의 미세함을 느끼게 한다.","I enjoy the beauty of English sounds and rhythms as I listen today.","나는 오늘 영어 소리와 리듬의 아름다움을 즐깁니다."],[10,"Care (돌봄)","“Take care of yourself first to care for others well.” — Buddha, 500 BCE","G + S, 에너지 누출을 막고 학습 에너지를 보호한다.","I take care of my body and mind so my English study can be steady and strong.","나는 영어 공부를 꾸준히 할 수 있도록 몸과 마음을 잘 돌봅니다."],[11,"Patience (인내)","“Patience is not simply the ability to wait—it’s how we behave while we are waiting.” — Joyce Meyer, 2002","C 파동, “결과가 안 보이는 구간”을 버티게 해준다.","I give my English the time it needs to grow, without rushing.","나는 조급해하지 않고, 영어가 자라는 데 필요한 시간을 허락합니다."],[12,"Perseverance (꾸준함)","“It does not matter how slowly you go as long as you do not stop.” — Confucius, 479 BCE","C 그 자체. 인생방정식의 시간축에 계속 에너지를 넣는 힘.","I keep showing up for English every day, no matter how I feel.","나는 기분과 상관없이 매일 영어 앞에 다시 앉습니다."],[13,"Reliability (신뢰성)","“The greatest loyalty is to your own truth.” — Unknown","M + C, “나는 나를 믿을 수 있다”는 자기 신뢰 파동 형성.","I prove to myself that I am reliable by keeping my English routine today.","나는 오늘 영어 루틴을 지킴으로써 스스로에게 신뢰를 증명합니다."],[14,"Respect (존중)","“Respect is earned, honesty is appreciated.” — Unknown","G + S, 비교·자책 노이즈를 줄인다.","I respect my own pace and honor every small English step I take.","나는 나만의 속도를 존중하고, 오늘의 작은 한 걸음을 귀하게 여깁니다."],[15,"Integrity (진실성)","“Integrity is doing the right thing, even when no one is watching.” — C.S. Lewis, 1952","M, 안과 밖의 위상을 맞추는 정렬 파동.","I study English with integrity, focusing fully even when no one is watching.","나는 아무도 보지 않아도 진실하게 영어에 집중합니다."],[16,"Forgiveness (용서)","“To forgive is to set a prisoner free and discover the prisoner is you.” — Lewis B. Smedes, 1984","S, 자기비난의 매듭을 풀어주는 파동.","I forgive my past English mistakes and turn them into lessons today.","나는 과거 영어 실수를 용서하고 오늘의 배움으로 바꿉니다."],[17,"Generosity (관대함)","“Generosity consists not the giving of a gift, but in the manner of giving.” — Mahatma Gandhi, 1925","G + S, 나누는 만큼 에너지가 순환되는 파동.","I generously share encouragement and tips with other English learners.","나는 다른 영어 학습자들에게 격려와 팁을 아낌없이 나눕니다."],[18,"Honesty (정직)","“Honesty is the first chapter in the book of wisdom.” — Thomas Jefferson, 1785","M, 실력과 상태를 있는 그대로 보는 기반 파동.","I honestly see what I can and cannot do in English, and I learn from it.","나는 내 영어의 강점과 약점을 솔직하게 보고, 거기서 배웁니다."],[19,"Kindness (친절)","“Kindness is a language the deaf can hear and the blind can see.” — Mark Twain, 1903","S, 자기비난 대신 자기위로를 선택하게 하는 파동.","I speak kindly to myself as I learn English, even when it feels hard.","나는 영어가 잘 안 될 때에도 나 자신에게 다정한 말을 건넵니다."],[20,"Self-control (자기통제)","“Self-control is strength. Right thought is mastery. Calmness is power.” — James Allen, 1902","M + C, 집중 채널로 돌아오게 하는 선택의 힘.","I bring my attention back to English whenever my mind wanders away.","마음이 흐트러질 때마다 다시 영어로 주의를 돌립니다."],[21,"Cooperation (협력)","“Unity is strength.” — Mattie Stepanek, 2008","S, 함께 진동하면서 파동의 크기를 키운다.","I grow faster by practicing English with others, not alone.","나는 혼자가 아니라 함께 영어를 연습함으로써 더 빨리 성장합니다."],[22,"Dedication (헌신)","“Dedication and commitment are the keys to success.” — Unknown","C, 같은 방향으로 에너지를 오래 흘려보내는 파동.","I dedicate today’s time and focus to my English growth.","나는 오늘의 시간과 집중을 영어 성장에 헌신합니다."],[23,"Empathy (공감)","“Empathy is seeing with the eyes of another.” — Stephen Covey, 1989","S, 단어 너머의 감정을 듣게 하는 파동.","I listen for feelings, not just words, when I hear English.","나는 영어를 들을 때 단어만이 아니라 그 뒤의 감정을 함께 듣습니다."],[24,"Fairness (공정)","“Fairness is not an attitude. It’s a professional skill.” — Unknown","M, 과대평가·과소평가 둘 다 줄이는 균형 파동.","I evaluate my English fairly, seeing both my progress and my gaps.","나는 내 영어 실력의 성장과 부족함을 공정하게 바라봅니다."],[25,"Faith (믿음)","“Faith is taking the first step even when you don’t see the whole staircase.” — Martin Luther King Jr., 1963","M, 결과가 안 보이는 구간을 넘어가게 하는 신뢰 파동.","I trust that my consistent English practice is changing my brain today.","나는 꾸준한 영어 연습이 오늘도 내 뇌를 바꾸고 있음을 믿습니다."],[26,"Flexibility (유연성)","“Be flexible so life doesn’t break you.” — Unknown","M + S, 고집 대신 적응을 선택하는 파동.","I adjust my English methods when needed, without quitting.","나는 포기하지 않는 선에서 영어 공부 방법을 유연하게 조정합니다."],[27,"Helpfulness (돕기)","“The greatest gift you can give is your time.” — Unknown","G + S, 에너지가 돌고 도는 순환 파동.","I help other learners and grow my own English at the same time.","나는 다른 학습자를 돕는 과정에서 나의 영어도 함께 성장시킵니다."],[28,"Hope (희망)","“Hope is being able to see that there is light despite all of the darkness.” — Desmond Tutu, 1999","S, 긴 터널을 끝까지 가게 만드는 빛의 파동.","I hold hope that my English will blossom in the right time.","나는 내 영어가 제때 만개할 것이라는 희망을 붙잡습니다."],[29,"Joy (기쁨)","“Joy multiplies when shared.” — Unknown","S, 도파민을 건강하게 쓰게 해 주는 파동.","I allow myself to enjoy English like a game, not a test.","나는 영어를 시험이 아니라 게임처럼 즐기도록 허락합니다."],[30,"Justice (정의)","“Justice is truth in action.” — Benjamin Disraeli, 1844","M, 나의 노력과 결과를 왜곡 없이 보는 기준 파동.","I treat my English effort fairly and do not shame myself for being a learner.","나는 학습자라는 이유로 나를 깎아내리지 않고, 나의 노력을 공정하게 대합니다."],[31,"Loyalty (충성)","“Loyalty means giving me your honest opinion, whether you want to or not.” — Unknown","C, 상황이 아니라 ‘장기 목표’에 머무르게 하는 파동.","I stay loyal to my English goal, even when results come slowly.","결과가 더디게 보여도 나는 영어 목표에 충성을 다합니다."],[32,"Modesty (겸양)","“Stay humble and kind.” — Tim McGraw, 2005","G + M, 성취 후에도 파동을 안정적으로 유지.","I celebrate my English progress quietly and keep learning with humility.","나는 조용히 내 성장을 축하하고, 겸손하게 계속 배웁니다."],[33,"Obedience (순종)","“Obedience perfects freedom.” — Thomas Carlyle, 1841","C + M, 검증된 원리를 신뢰하고 따르는 파동.","I follow proven English routines instead of chasing every new trick.","나는 새로운 요령만 쫓지 않고, 검증된 영어 루틴을 꾸준히 따릅니다."],[34,"Optimism (낙관)","“Optimism is the faith that leads to achievement.” — Helen Keller, 1903","S, 같은 사건도 다르게 보게 만드는 해석 파동.","I choose to see every English struggle as part of my success story.","나는 영어에서 겪는 모든 어려움을 나의 성공 스토리 일부로 봅니다."],[35,"Orderliness (정돈)","“Order is the foundation of all things.” — Edmund Burke, 1770","M + C, 환경·시간 정돈을 통해 집중 파동을 강화.","I organize my study space and time so English can flow more easily.","나는 영어가 더 잘 흐르도록 공부 공간과 시간을 정돈합니다."],[36,"Peace (평화)","“Peace begins with a smile.” — Mother Teresa, 1979","S, 알파파 상태의 차분한 학습 파동.","I breathe deeply and let inner peace guide my English practice today.","나는 깊게 숨 쉬며, 내면의 평화가 오늘의 영어 공부를 이끌게 합니다."],[37,"Piety (경건 / 진지함)","“Faithfulness overcomes all obstacles.” — Unknown","M, 영어 시간을 가볍게 소비하지 않고 ‘귀하게’ 대하는 파동.","I treat my English time as a sacred investment into my future self.","나는 영어 공부 시간을 미래의 나에게 드리는 귀한 투자로 대합니다."],[38,"Prudence (신중)","“Prudence is the knowledge of things to be sought, and those to be avoided.” — Thomas Aquinas, circa 1265","M, 에너지와 시간을 어디에 쓸지 선택하는 파동.","I wisely choose what to study in English instead of trying to do everything.","나는 모든 것을 하려 하기보다, 오늘 영어에서 정말 중요한 것을 골라 공부합니다."],[39,"Self-discipline (자기훈련)","“Discipline is the bridge between goals and accomplishment.” — Jim Rohn, 1980s","C, Consistency를 유지시키는 근육 같은 파동.","I train myself to show up for English even when I don’t feel like it.","나는 하기 싫은 날에도 영어 앞에 앉는 훈련을 계속합니다."],[40,"Silence (침묵)","“Silence is a source of great strength.” — Lao Tzu, 6th Century BCE","S, 외부 잡음을 줄이고 청취 감도를 극대화하는 파동.","I welcome moments of silence to deeply feel English sounds and rhythm.","나는 침묵의 순간을 환영하며 영어 소리와 리듬을 깊이 느낍니다."],[41,"Sincerity (성실)","“Sincerity makes the least person of more value than the most talented hypocrite.” — Charles Spurgeon, 1879","M, ‘보여주기 학습’이 아니라 ‘진짜 학습’으로 전환하는 파동.","I bring sincere effort to my English study, not just the appearance of effort.","나는 보여주기식이 아니라 진짜 성실한 노력으로 영어 공부에 임합니다."],[42,"Temperance (절제)","“Temperance is a tree which has for its root little desire, and for its fruit calmness and peace.” — Buddha, 500 BCE","S + C, 과부하·번아웃을 막고, 오래 가게 하는 파동.","I study English in a sustainable way, without burning myself out.","나는 스스로를 소진시키지 않는 지속 가능한 방식으로 영어를 공부합니다."],[43,"Thankfulness (고마움)","“Thankfulness is the beginning of gratitude.” — George M. Adams, 1890","G, 아주 작은 성과도 크게 느끼게 하는 초기 파동.","I feel thankful for every small English improvement I notice today.","나는 오늘 발견한 작은 영어의 진전에도 고마움을 느낍니다."],[44,"Truthfulness (진실함)","“Truthfulness is the foundation of all virtues.” — Unknown","M, 모든 미덕의 기초가 되는 바닥 주파수.","I stay truthful about my English journey, without exaggerating or hiding.","나는 내 영어 여정을 꾸미지도 숨기지도 않고 사실대로 마주합니다."],[45,"Open-mindedness (열린 마음)","“The mind is like a parachute, it works best when open.” — Frank Zappa, 1989","M + S, 새로운 소리·표현·교정을 받아들이는 확장 파동.","I keep my mind open to new English sounds, ideas, and corrections.","나는 새로운 영어 소리와 아이디어, 교정을 학습의 일부로 열린 마음으로 받아들입니다."],[46,"Enthusiasm (열정)","“Nothing great was ever achieved without enthusiasm.” — Ralph Waldo Emerson, 1841","S, 에너지 진폭을 확 올려 몰입 상태로 끌어올리는 파동.","I bring enthusiasm to my English practice so it feels exciting, not boring.","나는 영어 공부에 열정을 불어넣어 지루함 대신 설렘을 선택합니다."],[47,"Creativity (창의성)","“Creativity is intelligence having fun.” — Albert Einstein, 1929","M, 기존 패턴을 넘어 새로운 연결을 만드는 파동.","I play with English by creating my own sentences and expressions.","나는 나만의 문장과 표현을 만들어보며 영어를 가지고 놀아봅니다."],[48,"Initiative (주도성)","“Initiative is doing the right thing without being told.” — Victor Hugo, 1862","C, 외부 자극 없이도 스스로 시작하는 에너지 파동.","I start my English practice on my own, without waiting for reminders.","나는 누구의 재촉 없이도 스스로 영어 공부를 시작합니다."],[49,"Resourcefulness (지혜로움)","“Resourcefulness is the ultimate resource.” — Tony Robbins, 1986","M, 제한된 환경에서도 최선의 선택을 찾아내는 파동.","I use what I have—time, apps, books, videos—to grow my English smartly.","나는 지금 가진 시간, 도구, 책, 영상을 지혜롭게 활용해 영어를 키웁니다."],[50,"Cheerfulness (명랑함)","“A cheerful heart is good medicine.” — Proverbs 17:22","S, 피로·실패의 무게를 덜어내는 가벼운 파동.","I keep a cheerful spirit while learning English, even when it’s challenging.","나는 영어가 어려울 때도 명랑한 마음으로 계속 나아갑니다."],[51,"Tact (요령 / 배려)","“Tact is the art of making a point without making an enemy.” — Demosthenes, 340 BCE","S + M, 말의 각을 둥글게 만드는 소통 파동.","I practice expressing myself in English with kindness and tact.","나는 다른 이와 영어를 연습할 때 배려와 요령을 잃지 않도록 연습합니다."],[52,"Unity (통합 / 하나됨)","“Unity is strength... when there is teamwork and collaboration, wonderful things can be achieved.” — Mattie Stepanek, 2008","G + S + M + C가 동시에 정렬된, 인생방정식의 최종 파동 상태.","I align my gratitude, emotions, mindset, and consistency to become one with English.","나는 감사, 감정, 마음가짐, 꾸준함을 정렬해 영어와 하나가 되어갑니다."]]</script><script>(() => {
+  const byId = id => document.getElementById(id);
+  const deck = JSON.parse(byId('waveData').textContent);
+  const channels = {
+    setA: ['Set A', 'Fk42zgML10c', 'https://youtu.be/Fk42zgML10c?si=j82zaz-4ggSgvOs_'],
+    flow1: ['English Flow 1', '6T9tEQbUw1Q'],
+    flow2: ['English Flow 2', 'ZKWcnNRjjHk'],
+    relax: ['Relax', 'x8CUZk-4arA'],
+    prayer: ['Body Intelligence Prayer', 'Af9BnqyJAts'],
+    story: ['Vision Story', '4WBPFlzDfLM']
+  };
+  const files = {
+    setB: ['Set B'],
+    frequency: ['Frequency · 영어향상'],
+    motto1: ['My Life Motto · 1', 'libfile_0ee91b7b51ac8191b2b9619b8ccbeeff'],
+    motto2: ['My Life Motto · 2', 'libfile_ad2feeede8c481919d679ae2a792ae3f']
+  };
+  Object.assign(T.en, {
+    home:'Home',v24Discover:'Discover',v24History:'History',
+    v24Equation:'My Life Equation',v24Draw:'Draw a Wave Card',v24Art:'View the Life Equation',
+    v24Listen:'Listen',v24Speak:'Speak',v24Journal:'Journal',v24Ritual:'My Daily Ritual',
+    v24Channel:'YouTube channel',v24Close:'Close',v24Practice:'Read the quote once. Say the English affirmation aloud 1–3 times. Reflect on the Korean affirmation. Breathe for 10 seconds.',
+    v24Back:'Show back',v24Front:'Show front',v24Next:'Draw another card',v24YouTube:'Open in YouTube',
+    v24Speed:'Speed',v24Loop:'Repeat continuously',v24Import:'Import or replace the audio file on this device',
+    v24Original:'Download the original MP3',v24Missing:'Choose a file to play and keep on this device.',
+    v24Failed:'Could not load the saved file. You can choose it again.',
+    v24SaveFailed:'Could not save the file on this device. Check browser storage and try again.',
+    v24Decode:'This browser could not play the audio format.'
+  });
+  Object.assign(T.ko, {
+    home:'홈',v24Discover:'발견',v24History:'기록',
+    v24Equation:'나의 인생방정식',v24Draw:'오늘의 카드 뽑기',v24Art:'인생방정식 보기',
+    v24Listen:'듣기',v24Speak:'말하기',v24Journal:'저널',v24Ritual:'나의 하루 루틴',
+    v24Channel:'유튜브 채널',v24Close:'닫기',v24Practice:'인용문을 한 번 읽고, 영어 확언을 소리 내어 1~3번 말하세요. 한국어 확언을 마음에 새기고 10초 동안 호흡하세요.',
+    v24Back:'뒷면 보기',v24Front:'앞면 보기',v24Next:'다른 카드 뽑기',v24YouTube:'유튜브에서 열기',
+    v24Speed:'재생 속도',v24Loop:'연속 반복',v24Import:'이 기기에서 음원 가져오기 또는 교체',
+    v24Original:'원본 MP3 다운로드',v24Missing:'음원을 선택하면 재생할 수 있고 이 기기에 저장됩니다.',
+    v24Failed:'저장된 음원을 불러오지 못했습니다. 파일을 다시 선택할 수 있습니다.',
+    v24SaveFailed:'음원을 저장하지 못했습니다. 브라우저 저장 공간을 확인한 뒤 다시 시도하세요.',
+    v24Decode:'이 브라우저에서 이 음원 형식을 재생할 수 없습니다.'
+  });
+  for (const [page, key] of Object.entries({
+    listen:'v24Listen', speak:'v24Speak', journal:'v24Discover', cloud:'v24Journal', history:'v24History'
+  })) document.querySelector('#nav [data-page="' + page + '"]').dataset.i = key;
+  translate();
+
+  const wave = byId('waveDialog');
+  const flip = byId('waveFlip');
+  let order = [];
+  let lastCard;
+  function setBack(show) {
+    byId('waveBack').hidden = !show;
+    flip.dataset.i = show ? 'v24Front' : 'v24Back';
+    flip.textContent = tr(flip.dataset.i);
+    flip.setAttribute('aria-expanded', String(show));
+  }
+  function draw() {
+    if (!order.length) {
+      order = [...deck];
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      if (order.at(-1)[0] === lastCard) {
+        [order[0], order[order.length - 1]] = [order.at(-1), order[0]];
+      }
+    }
+    const [number, virtue, quote, note, en, ko] = order.pop();
+    lastCard = number;
+    for (const [id, value] of Object.entries({
+      waveNumber: number + ' / ' + deck.length, waveVirtue: virtue, waveQuote: quote,
+      waveNote: note, waveEn: en, waveKo: ko
+    })) byId(id).textContent = value;
+    setBack(false);
+  }
+  byId('waveOpen').onclick = () => { draw(); wave.showModal(); };
+  byId('waveNext').onclick = draw;
+  flip.onclick = () => setBack(byId('waveBack').hidden);
+
+  const player = byId('mediaDialog');
+  const audio = byId('ritualAudio');
+  const input = byId('ritualFile');
+  const speed = byId('ritualSpeed');
+  const loop = byId('ritualLoop');
+  const videoLoop = byId('videoLoop');
+  const status = byId('mediaStatus');
+  let active;
+  let audioUrl;
+  let generation = 0;
+  let storePromise;
+  function stored(key) {
+    try { return localStorage.getItem('eal24-media-' + key); } catch { return null; }
+  }
+  function remember(key, value) {
+    try { localStorage.setItem('eal24-media-' + key, value); } catch {}
+  }
+  function mediaDB() {
+    if (!storePromise) storePromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open('eal-ritual-media', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('tracks');
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    }).catch(error => { storePromise = undefined; throw error; });
+    return storePromise;
+  }
+  async function accessTrack(key, file) {
+    const db = await mediaDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('tracks', file ? 'readwrite' : 'readonly');
+      const store = tx.objectStore('tracks');
+      const request = file ? store.put(file, key) : store.get(key);
+      tx.oncomplete = () => resolve(request.result);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+  function clearAudio() {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl = undefined;
+  }
+  function showFile(file) {
+    clearAudio();
+    if (!file) { status.textContent = tr('v24Missing'); return; }
+    audioUrl = URL.createObjectURL(file);
+    audio.src = audioUrl;
+    audio.playbackRate = Number(speed.value);
+    audio.loop = loop.checked;
+    status.textContent = file.name;
+  }
+  function showVideo() {
+    const [title, id] = channels[active];
+    const frame = document.createElement('iframe');
+    frame.title = title;
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0' +
+      (videoLoop.checked ? '&loop=1&playlist=' + id : '');
+    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    byId('mediaFrame').replaceChildren(frame);
+  }
+  async function select(key) {
+    active = key;
+    const token = ++generation;
+    const video = channels[key];
+    const local = files[key];
+    status.textContent = '';
+    input.value = '';
+    input.disabled = false;
+    byId('mediaTitle').textContent = (video || local)[0];
+    byId('mediaVideo').hidden = !video;
+    byId('mediaLocal').hidden = !local;
+    player.showModal();
+    if (video) {
+      const [, id, link] = video;
+      videoLoop.checked = stored(key + '-loop') === '1';
+      showVideo();
+      byId('videoExternal').href = link || 'https://youtu.be/' + id;
+      return;
+    }
+    const original = byId('originalAudio');
+    original.hidden = !local[1];
+    if (local[1]) original.href = 'https://chatgpt.com/api/library/files/' + local[1] + '/download';
+    speed.value = stored(key + '-speed') || '1';
+    if (!speed.value) speed.value = '1';
+    loop.checked = stored(key + '-loop') === '1';
+    try {
+      const file = await accessTrack(key);
+      if (token === generation) showFile(file);
+    } catch {
+      if (token === generation) status.textContent = tr('v24Failed');
+    }
+  }
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file || !files[active]) return;
+    const token = ++generation;
+    const key = active;
+    input.disabled = true;
+    try {
+      await accessTrack(key, file);
+      if (token === generation) showFile(file);
+    } catch {
+      if (token === generation) status.textContent = tr('v24SaveFailed');
+    } finally {
+      if (token === generation) { input.disabled = false; input.value = ''; }
+    }
+  };
+  speed.onchange = () => {
+    audio.playbackRate = Number(speed.value);
+    remember(active + '-speed', speed.value);
+  };
+  loop.onchange = () => {
+    audio.loop = loop.checked;
+    remember(active + '-loop', loop.checked ? '1' : '0');
+  };
+  videoLoop.onchange = () => {
+    remember(active + '-loop', videoLoop.checked ? '1' : '0');
+    showVideo();
+  };
+  audio.onerror = () => { if (audio.hasAttribute('src')) status.textContent = tr('v24Decode'); };
+  player.addEventListener('close', () => {
+    generation++;
+    clearAudio();
+    byId('mediaFrame').replaceChildren();
+  });
+  document.querySelectorAll('.eal-dialog [data-close]').forEach(button => {
+    button.onclick = () => button.closest('dialog').close();
+  });
+  document.querySelectorAll('#eal24 [data-track]').forEach(button => {
+    button.onclick = () => select(button.dataset.track);
+  });
+})();
+</script></body></html>
